@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptocore-labs"
+version = "0.4.0"
+description = "Educational CryptoCore cumulative sprint 1-4"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pycryptodome==3.23.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2", "cryptography==46.0.4", "pytest-cov==7.0.0"]
+
+[project.scripts]
+cryptocore = "cryptocore.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cryptocore*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
