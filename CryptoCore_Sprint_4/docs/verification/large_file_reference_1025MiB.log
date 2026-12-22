@@ -1,0 +1,6 @@
+Date: 2026-12-17
+Bytes streamed: 1074790400 (1025 MiB)
+Input: repeated 1MiB block, no disk file created
+Reference SHA-256: 2be714c917a4ec3054e4a91ed038499153681704c79e0e66e53df8fc3d714c96
+Time: 0.969 s
+IMPORTANT: reference hashlib ONLY. The custom SHA-256 >1GiB test is STILL NOT COMPLETE.

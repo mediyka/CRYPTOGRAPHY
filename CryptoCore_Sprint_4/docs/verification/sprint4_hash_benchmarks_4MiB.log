@@ -1,0 +1,5 @@
+Date: 2026-12-22T05:16:28.059109+00:00
+Environment: Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5
+Input bytes: 4194304
+SHA-256: own=9.34236s (0.428 MiB/s); hashlib=0.00359s (1113.683 MiB/s); MATCH=True
+SHA3-256: own=12.54767s (0.319 MiB/s); hashlib=0.01252s (319.457 MiB/s); MATCH=True
