@@ -1,0 +1,20 @@
+PASS 01 length=0 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 02 length=1 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 03 length=3 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 04 length=7 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 05 length=55 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 06 length=56 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 07 length=63 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 08 length=64 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 09 length=65 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 10 length=123 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 11 length=128 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 12 length=255 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 13 length=256 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 14 length=257 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 15 length=1024 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 16 length=4096 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 17 length=65535 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 18 length=65536 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+PASS 19 length=1000123 bytes, chunked SHA256 and SHA256JIT and hashlib identical
+ALL 19 EDGE CASES PASS

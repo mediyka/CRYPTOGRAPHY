@@ -1,0 +1,5 @@
+PASS: c=1, dkLen=32; CryptoCore=OpenSSL=hashlib; 120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b
+PASS: c=1000, dkLen=32; CryptoCore=OpenSSL=hashlib; 632c2812e46d4604102ba7618e9d6d7d2f8128f6266b4a03264d2a0460b7dcb3
+PASS: c=100000, dkLen=32; CryptoCore=OpenSSL=hashlib; 0394a2ede332c9a13eb82e9b24631604c31df978b4e2f0fbd2c549944f9d79a5
+PASS: c=4096, dkLen=48; CryptoCore=OpenSSL=hashlib; 62e015ba8fd10b5f883f846df5c28cbfe92a3501b524be17b969ffc40181e6569928a9ed45b546f2618b99eefbb0d238
+All independent OpenSSL PBKDF2 comparisons passed
