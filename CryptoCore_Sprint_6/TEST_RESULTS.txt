@@ -1,0 +1,8 @@
+CryptoCore Sprint 6 — results in current verification environment
+
+Command: python -m pytest -q
+Result: 194 passed, 1 skipped in 3.71s
+
+AES: cryptography fallback backend (PyCryptodome not installed in runner).
+Fresh tests must be run again on the instructor computer after installation.
+External NIST STS, file >1 GiB and independent security audit not run here.
