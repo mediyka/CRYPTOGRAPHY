@@ -1,0 +1,116 @@
+"""CryptoCore CLI: cumulative implementation through Sprint 1."""
+import argparse
+import os
+import sys
+import tempfile
+from contextlib import contextmanager
+from hmac import compare_digest
+from pathlib import Path
+from . import __version__
+from .modes.classic import MODES, transform_stream
+
+def _hex(value: str, label: str, required_bytes: int | None = None) -> bytes:
+    if len(value) % 2:
+        raise ValueError(f"{label} must contain an even number of hexadecimal characters")
+    try:
+        result = bytes.fromhex(value)
+    except ValueError as exc:
+        raise ValueError(f"{label} must contain hexadecimal characters only") from exc
+    if required_bytes is not None and len(result) != required_bytes:
+        raise ValueError(f"{label} must be exactly {required_bytes} bytes ({required_bytes*2} hex characters)")
+    return result
+
+def _positive_int(value: str) -> int:
+    try:
+        count = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("Expected an integer") from exc
+    if count < 1:
+        raise argparse.ArgumentTypeError("Expected an integer greater than zero")
+    return count
+
+def _avoid_input_overwrite(source: str, target: str) -> None:
+    if Path(source).resolve() == Path(target).resolve():
+        raise ValueError("Input and output paths must be different")
+
+
+@contextmanager
+
+def _atomic_output(path: str):
+    """Write into a private temporary file, replacing the destination only on success."""
+    parent = Path(path).resolve().parent
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w+b", dir=parent,
+                                         prefix=".cryptocore-",delete=False) as outf:
+            temporary = outf.name
+            yield outf
+            outf.flush()
+            os.fsync(outf.fileno())
+        os.replace(temporary,path)
+        temporary = None
+    finally:
+        if temporary is not None:
+            try:
+                os.unlink(temporary)
+            except FileNotFoundError:
+                pass
+
+def _warn_weak(key: bytes) -> None:
+    if key == b"\x00"*16 or key == bytes(range(16)) or key == b"\xff"*16:
+        print("[WARNING] Demonstration/weak AES key detected; do not use in production",file=sys.stderr)
+
+def _encrypt_parser() -> argparse.ArgumentParser:
+    parser=argparse.ArgumentParser(prog="cryptocore",description="AES-128 educational file crypto")
+    parser.add_argument("--version",action="version",version=__version__)
+    parser.add_argument("--algorithm",required=True,choices=["aes"])
+    parser.add_argument("--mode",required=True,choices=['ecb'])
+    flags=parser.add_mutually_exclusive_group(required=True)
+    flags.add_argument("--encrypt",action="store_true")
+    flags.add_argument("--decrypt",action="store_true")
+    parser.add_argument("--key",required=True,help="AES-128 key as 32 HEX characters")
+    parser.add_argument("--input",required=True)
+    parser.add_argument("--output",required=True)
+    parser.set_defaults(iv=None)
+    return parser
+
+def _encryption_command(argv: list[str]) -> int:
+    p=_encrypt_parser(); args=p.parse_args(argv)
+    key=_hex(args.key,"AES key",16) if args.key else None
+    if args.decrypt and key is None: p.error("--key is required for decryption")
+    if args.encrypt and key is None:
+        key=generate_random_bytes(16)
+        print(f"[INFO] Generated random key: {key.hex()}",flush=True)
+    else:
+        _warn_weak(key)
+    if args.encrypt and args.iv is not None: p.error("--iv is not allowed during encryption")
+    if args.mode=="ecb" and args.iv is not None: p.error("ECB does not use IV")
+    if Path(args.input).resolve()==Path(args.output).resolve():
+        raise ValueError("Input and output paths must be different")
+    with open(args.input,"rb") as fin:
+        if args.mode=="ecb":
+            iv=None
+        elif args.encrypt:
+            iv=generate_random_bytes(16)
+        elif args.iv is not None:
+            iv=_hex(args.iv,"IV",16)
+        else:
+            iv=fin.read(16)
+            if len(iv)!=16: raise ValueError("Input file is shorter than its 16-byte IV")
+        with _atomic_output(args.output) as fout:
+            if args.encrypt and iv is not None: fout.write(iv)
+            transform_stream(fin,fout,args.mode,key,iv,decrypt=args.decrypt)
+    print(f"[SUCCESS] {'Encryption' if args.encrypt else 'Decryption'} completed: {args.output}",file=sys.stderr)
+    return 0
+
+def main(argv: list[str] | None = None) -> int:
+    """Run CLI; return a status code, with diagnostic errors on stderr."""
+    argv=list(sys.argv[1:] if argv is None else argv)
+    try:
+        return _encryption_command(argv)
+    except (OSError,ValueError,RuntimeError) as exc:
+        print(f"[ERROR] {exc}",file=sys.stderr)
+        return 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
