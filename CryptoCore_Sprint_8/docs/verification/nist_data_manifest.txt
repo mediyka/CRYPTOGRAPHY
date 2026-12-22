@@ -1,0 +1,6 @@
+Date: 2026-12-17
+CSPRNG: os.urandom via cryptocore.csprng.generate_random_bytes
+File: nist_test_data.bin
+Bytes: 10000000
+SHA-256: a370da6921c82ed6b30d20f768770d744727329dd939a7ec25a96a90b5789323
+Official NIST STS: NOT RUN (assess unavailable)

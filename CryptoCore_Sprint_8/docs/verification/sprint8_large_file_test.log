@@ -1,0 +1,20 @@
+Date UTC: 2026-12-22T05:16:00.042002+00:00
+Python: 3.13.5 OS: Linux-6.18.64-x86_64-with-glibc2.41
+Student implementation: SHA256JIT backend: jit
+Target: /mnt/data/cryptocore_big_test_sprint8.bin bytes: 1074790400 GiB: 1.000977
+Generated: 256 MiB
+Generated: 512 MiB
+Generated: 768 MiB
+Generated: 1024 MiB
+Generated file size: 1074790400 seconds: 2.241
+Hashed: 256 MiB
+Hashed: 512 MiB
+Hashed: 768 MiB
+Hashed: 1024 MiB
+Bytes read: 1074790400
+Elapsed hashing seconds: 7.083
+Student SHA-256: bf9bbadb529880274f264ebaf97752abf95545d18b0a1b2ee11e6975d19f18b1
+Reference hashlib: bf9bbadb529880274f264ebaf97752abf95545d18b0a1b2ee11e6975d19f18b1
+SHA-256 match with hashlib: True
+Temporary test file removed: True
+TEST PASSED

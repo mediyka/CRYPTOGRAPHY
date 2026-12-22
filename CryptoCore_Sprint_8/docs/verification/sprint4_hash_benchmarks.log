@@ -1,0 +1,7 @@
+Command: python scripts/benchmark_hashes.py --size-mib 2
+Return code: 0
+Date: 2026-12-17T07:45:29.531649+00:00
+Environment: Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5
+Input bytes: 2097152
+SHA-256: own=6.37806s (0.314 MiB/s); hashlib=0.00815s (245.360 MiB/s); MATCH=True
+SHA3-256: own=7.41655s (0.270 MiB/s); hashlib=0.00833s (239.961 MiB/s); MATCH=True
